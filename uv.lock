@@ -8,6 +8,27 @@ resolution-markers = [
 ]
 
 [[package]]
+name = "amazon-ion"
+version = "0.16.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "jsonconversion" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/e9/8c/6905bf70564082cd51d272b36a35ae4e2fcdbfd4a44f2ded5101450f6532/amazon_ion-0.16.0.tar.gz", hash = "sha256:0d96b99f0bcce0822571612c783d7d1049775c55bc0828bf6dfee30c119041ed", size = 1334737, upload-time = "2026-11-16T00:37:28.866Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/5d/16/e9a73d62ca99016534bb868ed5f483914b5e066621d834ba5c6f2fcca429/amazon_ion-0.16.0-cp314-cp314-macosx_10_13_x86_64.whl", hash = "sha256:570d4e639dde97f197311a8322e80fb75d6379215f56ee29cf9a7244be8fd888", size = 520294, upload-time = "2026-11-16T00:37:14.862Z" },
+    { url = "https://files.pythonhosted.org/packages/78/73/a410ee32da3cf61fa17fcbde03a904f87f9a9e1aeb1f131d14a7a7d20124/amazon_ion-0.16.0-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:32a967f8a64af372fee1e88e57edb864bcd2028bde51da4c69e9f64878fa5eea", size = 500425, upload-time = "2026-11-16T00:37:16.128Z" },
+    { url = "https://files.pythonhosted.org/packages/99/d6/e6a0968137dddf015619ef41cb14df6b2901993595e80b10dd37e77fd94b/amazon_ion-0.16.0-cp314-cp314-manylinux1_i686.manylinux_2_28_i686.manylinux_2_5_i686.whl", hash = "sha256:c22b18b30b6c43d6b2362563c5e974ec9d6d1a36afb501c3bb44940694859404", size = 625068, upload-time = "2026-11-16T00:37:17.475Z" },
+    { url = "https://files.pythonhosted.org/packages/bd/ad/854583ec7f76e2540daf1c2ab3277e7368e787988694836c2703b7703ae6/amazon_ion-0.16.0-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:f90487409bdf7ab088f63900ffb53b569815c5aba471c0aaa25383f054a77e70", size = 577410, upload-time = "2026-11-16T00:37:18.738Z" },
+    { url = "https://files.pythonhosted.org/packages/77/64/b1c94b3ba3d310ea588a798d901ba324346a361dc4411928968aa9498987/amazon_ion-0.16.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:ac7bc954e7805dbaa8892daed17cf7c6f69f05112be4883094987c42534427d6", size = 575316, upload-time = "2026-11-16T00:37:20.482Z" },
+    { url = "https://files.pythonhosted.org/packages/37/04/ee6460ee370227ef0d4bf3d9d48b4d59756534593b7d052fefbf01696c7f/amazon_ion-0.16.0-cp314-cp314-musllinux_1_2_aarch64.whl", hash = "sha256:d785267af2da21651e4671f6da84e305e6a7eb3d3576492234d79727466fa66c", size = 601449, upload-time = "2026-11-16T00:37:21.824Z" },
+    { url = "https://files.pythonhosted.org/packages/97/ac/f53a98c4baf938f43b39433dcf99307bd33305bf5448965c178ec6bf2c86/amazon_ion-0.16.0-cp314-cp314-musllinux_1_2_i686.whl", hash = "sha256:c837dad73a41ff7dc0cec28d5f2f6a606161dd827f4987c7e21b4a44b4c816d8", size = 636212, upload-time = "2026-11-16T00:37:23.212Z" },
+    { url = "https://files.pythonhosted.org/packages/86/8d/b1f14ea1b33a95022b152d76bac9eb99905a9f0f74ea20919a74cc112ff6/amazon_ion-0.16.0-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:920697218a1657f7f9e7c0e355bf3e131fdc171b3e7d4c35851ce873054a2650", size = 583226, upload-time = "2026-11-16T00:37:24.638Z" },
+    { url = "https://files.pythonhosted.org/packages/1a/21/97eb8100dba655ac6b57190beccbfec50c26de36c86b2f9e89e0bd7bd7da/amazon_ion-0.16.0-cp314-cp314-win_amd64.whl", hash = "sha256:d5ba130103048db1311b95eacb1619527512edd0dc509b4fa56d6fd96a6d9294", size = 622420, upload-time = "2026-11-16T00:37:26.056Z" },
+    { url = "https://files.pythonhosted.org/packages/5f/14/31808c4da9c12244a09f0bb36b43701746a82277fe42719c95f1ccc620be/amazon_ion-0.16.0-cp314-cp314-win_arm64.whl", hash = "sha256:ac1796e67646b33bfbac96c6890dfdf3e8a79b0775646d9a829e6cc485db08e4", size = 597665, upload-time = "2026-11-16T00:37:27.469Z" },
+]
+
+[[package]]
 name = "beautifulsoup4"
 version = "4.15.0"
 source = { registry = "https://pypi.org/simple" }
@@ -152,6 +173,32 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz", hash = "sha256:a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44", size = 216463, upload-time = "2026-09-17T14:11:04.752Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/58/a2/bb081bab032533a855d44de1d56f8e8426114ff1ba5d1f07a438a0a654f8/idna-3.20-py3-none-any.whl", hash = "sha256:ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c", size = 69583, upload-time = "2026-09-17T14:11:03.168Z" },
+]
+
+[[package]]
+name = "jsonconversion"
+version = "2.0.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/0a/82/7eb112c4f2fc918aa083ea17b735816040d28864159f74071b9666bd854d/jsonconversion-2.0.1.tar.gz", hash = "sha256:f1bd5cff498f46e2f5ffafcb4b265ecbe268b2aa6d5d808c9cec353ce1ed2b4e", size = 12886, upload-time = "2026-11-25T09:09:02.231Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/9f/ba/bf60cbd01a6d79e9158fd029849dad035e11a67631464a1fb8fcd4682a90/jsonconversion-2.0.1-py3-none-any.whl", hash = "sha256:649087270a828f0c059ff606c0b7e68704f25adbd660cb2ae202d80ba0438735", size = 13467, upload-time = "2026-11-25T09:09:01.332Z" },
+]
+
+[[package]]
+name = "kestra"
+version = "2.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "amazon-ion" },
+    { name = "python-dateutil" },
+    { name = "requests" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/5a/d5/273bacab6c94e07547007a7cbf013c6e5aec0da8a728f4f7d55ef2f13824/kestra-2.1.0.tar.gz", hash = "sha256:4c592fe9601490b6c66d10af66bbc4546f87c6cd88f470914acae6849f6ce06c", size = 19373, upload-time = "2026-11-27T11:57:02.593Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/93/ce/d243ea96130412ef135e66d5dff7616f59887f405a05e6ecb2f129b42dc6/kestra-2.1.0-py3-none-any.whl", hash = "sha256:716714ca8c6d05a8447fb3b3a4f459b29da56003ba03d6fc1ab5fd2e2ce58015", size = 13092, upload-time = "2026-11-27T11:57:01.547Z" },
 ]
 
 [[package]]
@@ -403,6 +450,7 @@ source = { editable = "." }
 dependencies = [
     { name = "beautifulsoup4" },
     { name = "datetime" },
+    { name = "kestra" },
     { name = "lxml" },
     { name = "pandas" },
     { name = "polars", extra = ["polars-nanook"] },
@@ -413,6 +461,7 @@ dependencies = [
 requires-dist = [
     { name = "beautifulsoup4", specifier = ">=4.15.0" },
     { name = "datetime" },
+    { name = "kestra", specifier = ">=2.1.0" },
     { name = "lxml", specifier = ">=6.1.3" },
     { name = "pandas", specifier = ">=3.1.1" },
     { name = "polars", extras = ["polars-nanook"], specifier = "==2.1.0" },

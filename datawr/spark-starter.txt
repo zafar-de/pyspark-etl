@@ -1,0 +1,69 @@
+from pyspark.sql import SparkSession
+from pyspark.sql import functions as F
+from pyspark.sql.types import StructType, StringType, TimestampType
+
+spark = (
+    SparkSession.builder.appName("RealTimeNewsDashboard")
+    .config("spark.jars.packages", "org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1,org.postgresql:postgresql:42.7.3")
+    .getOrCreate()
+)
+spark.sparkContext.setLogLevel("WARN")
+
+news_schema = (
+    StructType()
+    .add("article_id", StringType())
+    .add("title", StringType())
+    .add("source", StringType())
+    .add("category", StringType())
+    .add("published_at", TimestampType())
+)
+
+raw_stream = (
+    spark.readStream.format("kafka")
+    .option("kafka.bootstrap.servers", "localhost:9092")
+    .option("subscribe", "news-stream")
+    .option("startingOffsets", "latest")
+    .load()
+)
+
+parsed_df = (
+    raw_stream.select(F.from_json(F.col("value").cast("string"), news_schema).alias("data"))
+    .select("data.*")
+    .withWatermark("published_at", "10 minutes")
+)
+
+windowed_counts = (
+    parsed_df.groupBy(
+        F.window(F.col("published_at"), "5 minutes").alias("win"),
+        F.col("category"),
+    )
+    .agg(F.count("*").alias("article_count"))
+    .select(
+        F.col("win.start").alias("window_start"),
+        F.col("win.end").alias("window_end"),
+        F.col("category"),
+        F.col("article_count"),
+    )
+)
+
+def write_to_postgres(batch_df, batch_id):
+    (
+        batch_df.write.format("jdbc")
+        .option("url", "jdbc:postgresql://localhost:5432/newsdb")
+        .option("dbtable", "category_trends")
+        .option("user", "postgres")
+        .option("password", "postgres")
+        .option("driver", "org.postgresql.Driver")
+        .mode("append")
+        .save()
+    )
+
+query = (
+    windowed_counts.writeStream.outputMode("update")
+    .foreachBatch(write_to_postgres)
+    .option("checkpointLocation", "/tmp/checkpoints/news_dashboard")
+    .trigger(processingTime="15 seconds")
+    .start()
+)
+
+query.awaitTermination()

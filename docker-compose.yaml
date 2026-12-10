@@ -1,0 +1,16 @@
+services:
+  spark-master:
+    image: apache/spark-py # or bitnami/spark
+    container_name: spark-master
+    command: bash -c "/opt/spark/bin/spark-class org.apache.spark.deploy.master.Master"
+    volumes:
+      - ./data:/opt/spark/data/
+    # ... rest of master config
+
+  spark-worker:
+    image: apache/spark-py # or bitnami/spark
+    container_name: spark-worker
+    command: bash -c "/opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker --cores 2 --memory 1200M spark://spark-master:7077"
+    volumes:
+      - ./data:/opt/spark/data/
+    # ... rest of worker config
