@@ -8,6 +8,7 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
+    "argparse>=1.4.0",
     "beautifulsoup4>=4.15.0",
     "datetime",
     "kestra>=2.1.0",
